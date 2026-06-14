@@ -75,9 +75,3 @@ Routine 버킷코드 = [카테고리][도메인][버킷] 3자리
 3. **Process면 어느 단계?** 참고용→reference, 아이디어→inbox, 진행→action, 완료→result, 배포/보관→share.
 4. **애매하면** → `0-parking`. (마이그레이션을 막지 않기 위해)
 5. 빈 분류함을 미리 만들지 않는다. 대용량 미디어는 inbox에 적체시키지 않는다.
-
-## 연구 엔진
-
-`research-lab` 스킬(`/research-lab`)이 이 워크스페이스의 연구 방법론 엔진이다(4-에이전트 Council + Chairman).
-- 사본: `1-process/11-research/110-reference/2026_06_07_research-lab-skill/`
-- 활성: `~/.claude/skills/research-lab/` (작업본) · 백업: GitHub `kkh2114/claude-skills`
