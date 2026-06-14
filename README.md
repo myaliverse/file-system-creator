@@ -75,3 +75,44 @@ Routine 버킷코드 = [카테고리][도메인][버킷] 3자리
 3. **Process면 어느 단계?** 참고용→reference, 아이디어→inbox, 진행→action, 완료→result, 배포/보관→share.
 4. **애매하면** → `0-parking`. (마이그레이션을 막지 않기 위해)
 5. 빈 분류함을 미리 만들지 않는다. 대용량 미디어는 inbox에 적체시키지 않는다.
+
+## 이 프레임워크 복제·셋업 (클론 후)
+
+이 저장소는 **골격(빈 번호 폴더) + 규칙 문서 + 자동화 + 스킬**만 담는다. 실제 프로젝트 데이터는 없다.
+클론하면 "운영 방식"은 그대로 재현되고, 그 위에 자기 데이터를 채우면 된다.
+
+### 1. 클론 + 작업 위치 지정
+```bash
+git clone <this-repo-url> work        # 폴더명은 자유(예: work)
+cd work
+```
+- 이 워크스페이스는 보통 `~/work`로 쓴다. 다른 경로여도 동작한다(경로는 휴대용 처리됨).
+
+### 2. 골격·문서 확인
+- 빈 번호 폴더(36개)가 `.gitkeep`으로 들어 있다 → 그대로 둔 채 데이터만 채운다.
+- 정본 문서: 이 `README.md`(구조) · [AGENTS.md](./AGENTS.md)(규칙). 진입 어댑터: [CLAUDE.md](./CLAUDE.md) / [GEMINI.md](./GEMINI.md).
+
+### 3. 구조 인덱스 자동화 켜기
+- **Claude Code**: 프로젝트를 열면 `.claude/settings.json`의 PostToolUse 훅이 잡힌다.
+  → 보안상 **처음 한 번 훅 신뢰(승인) 프롬프트**가 뜬다. 승인해야 `STRUCTURE.md` 자동 갱신이 작동한다.
+- **그 외 엔진(Gemini/Antigravity/Codex)**: 훅이 없으므로 구조가 바뀌면 직접 실행한다.
+  ```bash
+  bash update-structure.sh        # STRUCTURE.md 재생성 (멱등)
+  ```
+
+### 4. 스킬 사용 (`business-folder-creator`)
+- 실본체: `.agents/skills/business-folder-creator/SKILL.md` (엔진 중립)
+- Claude용: `.claude/skills/business-folder-creator` → 위 실본체로 가는 **심링크**.
+  - macOS/Linux: git이 심링크를 그대로 복원 → 바로 작동.
+  - **Windows**: git 심링크 지원이 꺼져 있으면 링크가 깨질 수 있다.
+    → `git config --global core.symlinks true` 후 다시 클론하거나, 해당 파일을 실본체로 복사한다.
+
+### 재현 범위 (명확히)
+| 재현됨 ✅ | 재현 안 됨(의도) ⚠️ |
+|-----------|---------------------|
+| 폴더 골격·넘버링·단계 의미 | 실제 프로젝트/콘텐츠 데이터 |
+| 규칙 문서(README·AGENTS·어댑터) | 세션 권한 allowlist(훅 설정만 포함) |
+| 구조 인덱스 자동화(`update-structure.sh` + 훅) | 이 워크스페이스 외부의 다른 스킬 |
+| `business-folder-creator` 스킬 | — |
+
+> 즉, **운영 방식(구조·규칙·자동화·업무 스킬)은 100% 복제**되고, 데이터는 비어 있다. Claude Code는 훅 첫 승인 1회만 필요하다.
