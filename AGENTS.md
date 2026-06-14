@@ -24,9 +24,9 @@
 - "진입 파일이 200줄을 넘는가? → 상세를 떼어내라."
 - "같은 규칙이 두 파일에 적혀 있는가? → 하나로 합치고 나머지는 링크."
 
-### 모범 사례 (이미 이 패턴을 쓰는 것)
-- `research-lab` 스킬: 얇은 `SKILL.md` + `references/`(protocols·prompts·templates)
-- `위키 테스트(요한식)`: 정본 `KNOWLEDGE.md` + 얇은 `CLAUDE.md/AGENTS.md` 어댑터 + `.rules/`
+### 모범 사례 (이 패턴을 권장)
+- 스킬: 얇은 `SKILL.md` + `references/`(protocols·prompts·templates)로 상세 분리
+- 문서: 정본 1개(`*.md`) + 얇은 어댑터(`CLAUDE.md`/`GEMINI.md`) + 규칙은 `.rules/`로 분리
 
 ## 2. 작업 규칙
 
